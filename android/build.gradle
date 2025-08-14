@@ -22,16 +22,18 @@ rootProject.allprojects {
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion 28
-    // Condition for namespace compatibility in AGP <4.2
+    compileSdkVersion 35 // match your app's compileSdkVersion
+    buildToolsVersion "35.0.0" // match your app's buildToolsVersion
+
     if (project.android.hasProperty("namespace")) {
         namespace 'com.onesignal.flutter'
     }
 
     defaultConfig {
-        minSdkVersion 16
+        minSdkVersion 23  // match your app's minSdkVersion
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
+
     lintOptions {
         disable 'InvalidPackage'
     }
